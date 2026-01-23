@@ -30,7 +30,7 @@ module axi_single_slice #(
     assign ready_o = ~full;
     assign valid_o = ~empty;
 
-    fifo #(
+    fifo_v3 #(
         .FALL_THROUGH ( 1'b0         ),
         .DATA_WIDTH   ( DATA_WIDTH   ),
         .DEPTH        ( BUFFER_DEPTH )
@@ -38,7 +38,6 @@ module axi_single_slice #(
         .clk_i      ( clk_i             ),
         .rst_ni     ( rst_ni            ),
         .flush_i    ( 1'b0              ),
-        .threshold_o (), // NC
         .testmode_i ( testmode_i        ),
         .full_o     ( full              ),
         .empty_o    ( empty             ),
